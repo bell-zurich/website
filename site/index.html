@@ -475,7 +475,7 @@ function drawLb() {
   const imgs = current.images, img = imgs[idx];
   document.getElementById("lb-media").innerHTML = media(img, idx);
   const cap = img.caption || "";
-  document.getElementById("lb-cap").innerHTML = inline(cap) + (img.by ? (cap ? "<br>" : "") + "Image: " + esc(img.by) : "");
+  document.getElementById("lb-cap").innerHTML = inline(cap) + (img.by ? (cap ? "<br>" : "") + "image: " + esc(img.by) : "");
   document.getElementById("lb-count").textContent = `${idx + 1} / ${imgs.length}`;
   const im = document.querySelector("#lb-media img"); if (im) { if (im.complete) requestAnimationFrame(placeArrows); im.addEventListener("load", placeArrows); }
   requestAnimationFrame(placeArrows);
