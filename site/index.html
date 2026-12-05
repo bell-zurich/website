@@ -236,6 +236,10 @@ aside { text-align: left; }
 body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
+
+/* a small dash between shows */
+.shows > li + li::before { content: ""; display: block; width: 14px; border-top: 1px solid var(--fg); margin: 0 0 30px; }
+.shows > li { padding-bottom: 34px; }
 </style>
 </head>
 <body>
@@ -281,6 +285,20 @@ img{max-width:100%}
 */
 const SHOWS = [
   {
+    id: "show-3",
+    no: 3,
+    title: "Sonntag",
+    artists: "Keren Cytter, Gritli Faulhaber, Graham Hamilton, Leonard Fendler-Moser & Jesse Sullivan",
+    dates: "22 November 2026 – 17 January 2027",
+    opening: "",
+    current: true,
+    text: [],
+    links: [
+      { label: "Flyer", href: "files/sonntag/flyer/flyer-sonntag.jpg" }
+    ],
+    images: []
+  },
+  {
     id: "show-2",
     no: 2,
     title: "Evenings",
@@ -293,7 +311,8 @@ const SHOWS = [
     links: [
       { label: "*The Two Sisters* by Lorenzo De Bellis", href: "files/evenings/pdf/the-two-sisters.pdf" },
       { label: "*A letter to my house guest* by Brit Barton", href: "https://artificiata.com/articles/a-letter-to-my-house-guest-on-the-occasion-of-evenings-by-alma-libera" },
-      { label: "Floorplan", href: "files/evenings/pdf/floor-map-evenings.pdf" }
+      { label: "Floorplan", href: "files/evenings/pdf/floor-map-evenings.pdf" },
+      { label: "Flyer", href: "files/evenings/flyer/flyer-evenings.jpg" }
     ],
     images: [
       { src: "files/evenings/image/@Flavio%20Karrer%20web/evenings-02.jpg", thumb: "files/evenings/image/@Flavio%20Karrer%20web/evenings-02-thumb.jpg", ratio: 0.75, caption: "Alma Libera, *Evenings*, installation view, bell, Zurich, 2026", by: "Flavio Karrer" },
@@ -323,7 +342,8 @@ const SHOWS = [
     text: [],
     links: [
       { label: "*The other night, dear* by Literal Madness", href: "files/opening%20night/pdf/the-other-night-dear.pdf" },
-      { label: "Floorplan", href: "files/opening%20night/pdf/floor-map-opening-night.pdf" }
+      { label: "Floorplan", href: "files/opening%20night/pdf/floor-map-opening-night.pdf" },
+      { label: "Flyer", href: "files/opening%20night/flyer/flyer-opening-night.jpg" }
     ],
     images: [
       { src: "files/opening%20night/image/@Alice%20Speller%20web/opening-night-01.jpg", thumb: "files/opening%20night/image/@Alice%20Speller%20web/opening-night-01-thumb.jpg", ratio: 1.498, caption: "Literal Madness, *The other night, dear*, 2026. Reading", by: "Alice Speller" },
@@ -393,6 +413,7 @@ function textBlock(s) {
   return `<div class="text">${head}${body}</div>`;
 }
 function galleryHTML(s) {
+  if (!s.images || !s.images.length) return "";
   return `
       <div class="gallery">
         ${s.images.map((img, i) => `
