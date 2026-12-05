@@ -288,15 +288,17 @@ const SHOWS = [
     id: "show-3",
     no: 3,
     title: "Sonntag",
-    artists: "Keren Cytter, Gritli Faulhaber, Graham Hamilton, Leonard Fendler-Moser & Jesse Sullivan",
+    artists: "Keren Cytter, Gritli Faulhaber, Graham Hamilton, Leonard Fendler-Moser, Jesse Sullivan",
     dates: "22 November 2026 – 17 January 2027",
     opening: "",
     current: true,
     text: [],
-    links: [
-      { label: "Flyer", href: "files/sonntag/flyer/flyer-sonntag.jpg" }
-    ],
-    images: []
+    links: [],
+    /* no photos yet: the flyer fills the width of the photo grid */
+    fullWidth: true,
+    images: [
+      { src: "files/sonntag/flyer/flyer-sonntag.jpg", thumb: "files/sonntag/flyer/flyer-sonntag-crop.jpg", ratio: 1.7467, caption: "*Sonntag*, flyer" }
+    ]
   },
   {
     id: "show-2",
@@ -384,6 +386,7 @@ function layoutGallery(g) {
   if (!g) return;
   const figs = [...g.querySelectorAll("figure")];
   if (!figs.length) return;
+  if (g.classList.contains("full")) { figs.forEach(f => { f.style.width = "100%"; }); return; }
   const cs = getComputedStyle(g);
   const W = g.clientWidth, gap = parseFloat(cs.columnGap) || 0;
   const target = parseFloat(cs.getPropertyValue("--row")) || 120;
@@ -415,7 +418,7 @@ function textBlock(s) {
 function galleryHTML(s) {
   if (!s.images || !s.images.length) return "";
   return `
-      <div class="gallery">
+      <div class="gallery${s.fullWidth ? " full" : ""}">
         ${s.images.map((img, i) => `
           <figure style="--r: ${img.ratio || 1.333}">
             <button type="button" data-i="${i}" aria-label="Enlarge image ${i + 1}">${media(img, i, true)}</button>
